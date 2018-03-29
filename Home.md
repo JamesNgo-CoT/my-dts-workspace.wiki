@@ -1,6 +1,4 @@
-# my-dts-workspace
-
-A workspace template used for my project's workspace.
+__my-dts-workspace__ is a starter workspace used for new projects/workspaces.
 
 ## Usage
 
