@@ -1,70 +1,62 @@
 __my-dts-workspace__ is a starter workspace used for new projects/workspaces.
 
-## Usage
+## Creating a New Workspace
 
-### Creating a New Workspace
+### Requirements
 
-#### Step 0: Requirements
+- [Git](https://git-scm.com/)
+- [Node.js](https://nodejs.org/en/)
 
-Install:
-
-- [git](https://git-scm.com/)
-- [nodejs](https://nodejs.org/en/)
-- Any text editor
-
-#### Step 1: Clone Git Repo
+### Step 1: Clone Git Repo
 
 ```
-git clone https://github.com/JamesNgo-CoT/my-dts-workspace.git
+git clone https://github.com/JamesNgo-CoT/my-dts-workspace.git WORKSPACE_NAME
 ```
 
-#### Step 2: Remove Git Folder
+Change WORKSPACE_NAME with your new workspace name.
 
-Delete the __.git__ folder found at the repo's root folder.
+### Step 2: Prepare NPM
 
-This is to disassociate the new workspace from the repo.
+Edit package.json. Remove everything that is not under the "devDependencies" and "dependencies" attributes.
 
-Afterwards you will be able to initialize the new repo with the following command.
-
-```
-git init
-```
-
-#### Step 3: Prepare package.json
-
-Update package.json found on the repo's root folder.
-
-Remove everything that is __not__ under "devDependencies" and "dependencies".
-
-Then initialize the new package with the following command.
+Complete with the following commands:
 
 ```
 npm init
-```
-
-Then install the dependencies with the following command.
-
-```
 npm install
 ```
 
-#### Step 4: Done
+### Step 3: Prepare Git
 
-The workspace is ready.
+```
+rmdir .git /s
+git init
+git add .
+git commit -m "First Commit"
+git remote add origin GIT_REPO_URL
+git push -u origin master
+```
 
-### Build and Serve
+Change GIT_REPO_URL with your Git repo url.
 
-Build will take a project written using ES6, SCSS, NPM managed dependencies, etc, and make it backward compatible.
 
-The following code is used to build.
+### Step 4: Done
+
+Start working.
+
+## Gulp Tasks
+
+### Default
+
+Builds src folder to dist folder.
 
 ```
 gulp
 ```
 
-Serving your built will allow you to continually test and code. To serve the project use the following command.
+### Serve
 
-Changes to the source code will automatically update the built version in the dist folder.
+Builds the project, creates a web server and watches src files for changes to rebuild.
 
 ```
 gulp serve
