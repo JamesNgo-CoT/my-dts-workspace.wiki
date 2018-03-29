@@ -61,3 +61,19 @@ Builds the project, creates a web server and watches src files for changes to re
 ```
 gulp serve
 ```
+
+### Good Morning
+
+Good way to start the day. Performs Git Pull and updates NPM packages.
+
+```
+gulp goodmorning
+```
+
+### Good Night
+
+Good way to end the day. Performs Git Push.
+
+```
+gulp goodnight
+```
